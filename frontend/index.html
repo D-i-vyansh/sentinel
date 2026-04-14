@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL AI | Student Wellbeing Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>SENTINEL <small>v2.0</small></span>
+            </div>
+            <nav>
+                <div class="nav-item active">Dashboard</div>
+                <div class="nav-item">Student Directory</div>
+                <div class="nav-item">Historical Analytics</div>
+                <div class="nav-item">Alert Logs <span class="badge">3</span></div>
+                <div class="nav-item">System Settings</div>
+            </nav>
+            <div class="system-status">
+                <div class="status-dot"></div>
+                <span>AI ENGINE: ONLINE</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">Scanning for Student ID...</div>
+                <div class="user-profile">
+                    <span>Divyansh Singhal</span>
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <div class="grid-layout">
+                <!-- Left: Live Feed -->
+                <section class="card live-feed">
+                    <div class="card-header">
+                        <h3>LIVE EMOTION SCANNER</h3>
+                        <span class="live-indicator">REC</span>
+                    </div>
+                    <div class="video-container">
+                        <div class="scan-line"></div>
+                        <div class="face-bracket"></div>
+                        <video id="video" autoplay></video>
+                        <canvas id="canvas" style="display:none;"></canvas>
+                        <!-- AI HUD Overlays -->
+                        <div class="hud-data top-left">ID: 8842-X</div>
+                        <div class="hud-data top-right">CONFIDENCE: 98.2%</div>
+                        <div class="hud-data bottom-left" id="emotion-text">
+                            DETECTED: ---
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right: Metrics -->
+                <section class="card-group">
+                    <!-- Wellbeing Score -->
+                    <div class="card score-card">
+                        <h3>WELLBEING SCORE</h3>
+                        <div class="score-display">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <path class="circle orange" stroke-dasharray="42, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <text x="18" y="20.35" class="percentage">42%</text>
+                            </svg>
+                        </div>
+                        <p class="status-msg warning">Critical Stress Detected</p>
+                    </div>
+
+                    <!-- Emotion Breakdown -->
+                    <div class="card metrics-card">
+                        <h3>EMOTION PROFILES</h3>
+                        <div class="bar-row">
+                            <span>Focus</span>
+                            <div class="bar-bg"><div class="bar-fill blue" style="width: 70%;"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <span>Anxiety</span>
+                            <div class="bar-bg"><div class="bar-fill orange" style="width: 85%;"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <span>Fatigue</span>
+                            <div class="bar-bg"><div class="bar-fill red" style="width: 40%;"></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bottom: Alerts & Logs -->
+                <section class="card alert-log full-width">
+                    <div class="card-header">
+                        <h3>INCIDENT ALERT: PERSISTENT NEGATIVE EMOTION</h3>
+                        <button class="btn-alert">NOTIFY COUNSELOR</button>
+                    </div>
+                    <div class="log-entries">
+                        <div class="log-entry high-risk">
+                            <span class="time">14:42:05</span>
+                            <span class="msg">Student #8842-X: High cortisol facial cues detected for 15+ minutes.</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="time">14:35:10</span>
+                            <span class="msg">Emotion shifted from 'Neutral' to 'Distressed'. Score -12.</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+<link rel="stylesheet" href="styles.css"> 
+
+<script src="js/camera.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
