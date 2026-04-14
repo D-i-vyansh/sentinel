@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+
+# Environment
+.env
+venv/
+env/
+sentinel/
+
+# Logs
+logs/
+*.log
+*.json
+
+# Models
+*.h5
+*.keras
+
+# OS
+.DS_Store
+Thumbs.db

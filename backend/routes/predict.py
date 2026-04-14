@@ -4,6 +4,7 @@ import numpy as np
 import cv2
 from backend.services.model_service import predict_emotion
 
+
 predict_bp = Blueprint("predict", __name__)
 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 
