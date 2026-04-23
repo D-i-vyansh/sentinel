@@ -223,3 +223,30 @@ body {
     50% { opacity: 0.6; }
     100% { opacity: 1; }
 }
+/* Remove default anchor styling */
+nav a {
+    text-decoration: none; /* Removes underline */
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: block;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: 0.3s;
+    margin-bottom: 5px;
+}
+
+/* The Active State (Current Page) */
+nav.active a {
+    color: #ffffff;
+    background: rgba(255, 152, 0, 0.1); /* Subtle orange tint */
+    border-left: 4px solid #ff9800; /* The orange vertical bar */
+}
+
+/* Hover Effect */
+nav ul li a:hover {
+    color: #ff9800;
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 30px; /* Slight slide effect */
+}

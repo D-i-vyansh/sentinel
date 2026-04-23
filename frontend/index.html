@@ -1,6 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style>
+        .dashboard-container {
+            display: flex;
+            height: 100vh; /* Full screen height */
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0; /* Prevents sidebar from squishing */
+            border-right: 1px solid rgba(255,255,255,0.05);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto; /* ALLOWS SCROLLING HERE ONLY */
+            padding: 50px;
+            scroll-behavior: smooth;
+        }
+
+        /* 2. NAVIGATION STYLING */
+        .nav-item a {
+            text-decoration: none !important;
+            color: rgba(255, 255, 255, 0.6) !important;
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        
+        .nav-item.active a {
+            color: #ff9800 !important;
+            border-left: 3px solid #ff9800;
+            background: rgba(255, 152, 0, 0.1);
+            padding-left: 12px;
+        }
+
+        .nav-item:hover a {
+            color: #ff9800 !important;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* 3. SEARCH & TYPOGRAPHY */
+        .analytics-header {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .highlight-orange {
+            color: #ff9800;
+            text-shadow: 0 0 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .search-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            position: sticky; /* Keeps search bar visible while scrolling */
+            top: 0;
+            z-index: 10;
+        }
+
+        .search-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 152, 0, 0.4);
+            border-radius: 6px;
+            padding: 12px 15px;
+            color: white;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-search {
+            background: #ff9800;
+            color: black;
+            border: none;
+            padding: 0 30px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* 4. TABLE DESIGN */
+        .history-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+
+        .data-table th {
+            background: rgba(255, 152, 0, 0.08);
+            color: #ff9800;
+            text-align: left;
+            padding: 18px;
+            font-size: 0.75rem;
+            position: sticky; /* Keeps table headers visible */
+            top: 0;
+        }
+
+        .data-table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.9rem;
+        }
+
+        .emotion-badge {
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid #ff9800;
+            color: #ff9800;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .spinner {
+            width: 20px; height: 20px;
+            border: 3px solid rgba(255,152,0,0.3);
+            border-radius: 50%;
+            border-top-color: #ff9800;
+            animation: spin 1s linear infinite;
+            display: inline-block; vertical-align: middle;
+        }
+    </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SENTINEL AI | Student Wellbeing Tracker</title>
@@ -9,23 +156,21 @@
 </head>
 <body>
 
-    <div class="dashboard-container">
-        <!-- Sidebar Navigation -->
+        <div class="dashboard-container">
         <aside class="sidebar">
-            <div class="logo">
-                <div class="logo-icon"></div>
-                <span>SENTINEL <small>v2.0</small></span>
+            <div class="logo" style="margin-bottom: 50px; font-weight: 800; font-size: 1.4rem;">
+                SENTINEL <span style="color:#ff9800">v2.0</span>
             </div>
             <nav>
-                <div class="nav-item active">Dashboard</div>
-                <div class="nav-item">Student Directory</div>
-                <div class="nav-item">Historical Analytics</div>
-                <div class="nav-item">Alert Logs <span class="badge">3</span></div>
-                <div class="nav-item">System Settings</div>
+                <div class="nav-item active"><a href="/">DASHBOARD</a></div>
+                <div class="nav-item"><a href="/directory">STUDENT DIRECTORY</a></div>
+                <div class="nav-item"><a href="/history">HISTORY ANALYTICS</a></div>
+                <div class="nav-item"><a href="/alerts">ALERT LOGS</a></div>
             </nav>
+        </aside>
+
             <div class="system-status">
                 <div class="status-dot"></div>
-                <span>AI ENGINE: ONLINE</span>
             </div>
         </aside>
 
@@ -34,9 +179,9 @@
             <header class="top-bar">
                 <div class="search-bar">Scanning for Student ID...</div>
                 <div class="user-profile">
-                    <span>Divyansh Singhal</span>
+                    <span id="current-user-name">Waiting for Detection...</span>
                     <div class="avatar"></div>
-                </div>
+                </div>  
             </header>
 
             <div class="grid-layout">
@@ -63,35 +208,49 @@
                 <!-- Right: Metrics -->
                 <section class="card-group">
                     <!-- Wellbeing Score -->
-                    <div class="card score-card">
-                        <h3>WELLBEING SCORE</h3>
-                        <div class="score-display">
-                            <svg viewBox="0 0 36 36" class="circular-chart">
-                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                                <path class="circle orange" stroke-dasharray="42, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                                <text x="18" y="20.35" class="percentage">42%</text>
-                            </svg>
-                        </div>
-                        <p class="status-msg warning">Critical Stress Detected</p>
+                    <div class="card score-card">    
+                    <h3>WELLBEING SCORE</h3>
+                    <div class="score-display">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <path class="circle orange" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            
+                            <!-- This is the percentage text in the middle -->
+                            <text x="18" y="20.35" class="percentage" id="live-wellbeing-text">0%</text>
+                        </svg>
                     </div>
+                    
+                    <!-- This is the dynamic warning label -->
+                    <p class="status-msg" id="wellbeing-status">Initializing...</p>
+                </div>
+                        
+                    <div class="card score-card">
+
 
                     <!-- Emotion Breakdown -->
                     <div class="card metrics-card">
                         <h3>EMOTION PROFILES</h3>
                         <div class="bar-row">
                             <span>Focus</span>
-                            <div class="bar-bg"><div class="bar-fill blue" style="width: 70%;"></div></div>
+                            <div class="bar-bg"><div class="bar-fill blue" style="width: 0%;"></div></div>
                         </div>
                         <div class="bar-row">
                             <span>Anxiety</span>
-                            <div class="bar-bg"><div class="bar-fill orange" style="width: 85%;"></div></div>
+                            <div class="bar-bg"><div class="bar-fill orange" style="width: 0%;"></div></div>
                         </div>
                         <div class="bar-row">
                             <span>Fatigue</span>
-                            <div class="bar-bg"><div class="bar-fill red" style="width: 40%;"></div></div>
+                            <div class="bar-bg"><div class="bar-fill red" style="width: 0%;"></div></div>
                         </div>
+                        
                     </div>
                 </section>
+                <div id="status-container">
+                <p id="emotion-text">DETECTED: NONE</p>
+                    <button id="ok-btn" style="display: none; background-color: #4CAF50; color: white; padding: 15px; border: none; border-radius: 5px; cursor: pointer;" onclick="startNextStudent()">
+                        OK - NEXT STUDENT
+                    </button>
+                </div>
 
                 <!-- Bottom: Alerts & Logs -->
                 <section class="card alert-log full-width">
@@ -100,14 +259,10 @@
                         <button class="btn-alert">NOTIFY COUNSELOR</button>
                     </div>
                     <div class="log-entries">
-                        <div class="log-entry high-risk">
-                            <span class="time">14:42:05</span>
-                            <span class="msg">Student #8842-X: High cortisol facial cues detected for 15+ minutes.</span>
-                        </div>
-                        <div class="log-entry">
-                            <span class="time">14:35:10</span>
-                            <span class="msg">Emotion shifted from 'Neutral' to 'Distressed'. Score -12.</span>
-                        </div>
+                        <div class="log-entries" id="incident-log-container">
+        <!-- Incidents will appear here dynamically -->
+        <div style="opacity: 0.3; padding: 20px; text-align: center;">Waiting for emotional triggers...</div>
+    </div>
                     </div>
                 </section>
             </div>

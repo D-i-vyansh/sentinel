@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL AI | History Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* 1. LAYOUT ENGINE - Fixes the Scrolling Issue */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: #0b0b0b;
+            overflow: hidden; /* Prevents double scrollbars */
+        }
+
+        .dashboard-container {
+            display: flex;
+            height: 100vh; /* Full screen height */
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0; /* Prevents sidebar from squishing */
+            border-right: 1px solid rgba(255,255,255,0.05);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto; /* ALLOWS SCROLLING HERE ONLY */
+            padding: 50px;
+            scroll-behavior: smooth;
+        }
+
+        /* 2. NAVIGATION STYLING */
+        .nav-item a {
+            text-decoration: none !important;
+            color: rgba(255, 255, 255, 0.6) !important;
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        
+        .nav-item.active a {
+            color: #ff9800 !important;
+            border-left: 3px solid #ff9800;
+            background: rgba(255, 152, 0, 0.1);
+            padding-left: 12px;
+        }
+
+        .nav-item:hover a {
+            color: #ff9800 !important;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* 3. SEARCH & TYPOGRAPHY */
+        .analytics-header {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .highlight-orange {
+            color: #ff9800;
+            text-shadow: 0 0 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .search-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            position: sticky; /* Keeps search bar visible while scrolling */
+            top: 0;
+            z-index: 10;
+        }
+
+        .search-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 152, 0, 0.4);
+            border-radius: 6px;
+            padding: 12px 15px;
+            color: white;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-search {
+            background: #ff9800;
+            color: black;
+            border: none;
+            padding: 0 30px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* 4. TABLE DESIGN */
+        .history-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+
+        .data-table th {
+            background: rgba(255, 152, 0, 0.08);
+            color: #ff9800;
+            text-align: left;
+            padding: 18px;
+            font-size: 0.75rem;
+            position: sticky; /* Keeps table headers visible */
+            top: 0;
+        }
+
+        .data-table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.9rem;
+        }
+
+        .emotion-badge {
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid #ff9800;
+            color: #ff9800;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .spinner {
+            width: 20px; height: 20px;
+            border: 3px solid rgba(255,152,0,0.3);
+            border-radius: 50%;
+            border-top-color: #ff9800;
+            animation: spin 1s linear infinite;
+            display: inline-block; vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff9800; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 50px; font-weight: 800; font-size: 1.4rem;">
+                SENTINEL <span style="color:#ff9800">v2.0</span>
+            </div>
+            <nav>
+                <div class="nav-item"><a href="/">DASHBOARD</a></div>
+                <div class="nav-item"><a href="/directory">STUDENT DIRECTORY</a></div>
+                <div class="nav-item active"><a href="/history">HISTORY ANALYTICS</a></div>
+                <div class="nav-item"><a href="/alerts">ALERT LOGS</a></div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1 class="analytics-header">HISTORY <span class="highlight-orange">ANALYTICS</span></h1>
+                <p style="color: rgba(255,255,255,0.5);">Retrieving records from local database</p>
+            </header>
+
+            <div class="search-wrapper">
+                <input type="text" id="studentSearch" class="search-input" placeholder="Enter student name..." autocomplete="off">
+                <button class="btn-search" onclick="fetchHistory()">SEARCH</button>
+            </div>
+
+            <div class="history-card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>TIME</th>
+                            <th>DOMINANT EMOTION</th>
+                            <th>FOCUS SCORE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 100px; opacity: 0.4;">
+                                Search for a student to view their history.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentName = urlParams.get('name');
+            if (studentName) {
+                document.getElementById('studentSearch').value = studentName;
+                fetchHistory();
+            }
+        };
+
+        async function fetchHistory() {
+            const name = document.getElementById('studentSearch').value.trim();
+            const tbody = document.getElementById('historyBody');
+            if(!name) return;
+
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 100px;">
+                <div class="spinner"></div> Requesting data for <b>${name.toUpperCase()}</b>...
+            </td></tr>`;
+
+            try {
+                const response = await fetch(`/api/student_history?name=${encodeURIComponent(name)}`);
+                const data = await response.json();
+                
+                tbody.innerHTML = "";
+
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 100px; opacity: 0.5;">
+                        No logs found for <b>"${name}"</b>.
+                    </td></tr>`;
+                    return;
+                }
+
+                data.forEach(row => {
+                    const tr = document.createElement('tr');
+                    const emotion = (row.Emotion || "Unknown").toUpperCase();
+                    const focus = row.Focus_Score || "0.0";
+                    
+                    tr.innerHTML = `
+                        <td>${row.Date || '---'}</td>
+                        <td>${row.Time || '---'}</td>
+                        <td><span class="emotion-badge">${emotion}</span></td>
+                        <td style="color: #ff9800; font-weight: 800;">${focus}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 100px; color: #ff4444;">
+                    Connection Error: Could not reach the Backend.
+                </td></tr>`;
+            }
+        }
+
+        document.getElementById('studentSearch').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') fetchHistory();
+        });
+    </script>
+</body>
+</html>

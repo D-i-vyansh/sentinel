@@ -15,3 +15,4 @@ def get_logs():
     except Exception as e:
         print("LOG ERROR:", e)
         return jsonify([])
+    
